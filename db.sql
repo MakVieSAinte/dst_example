@@ -1,0 +1,21 @@
+CREATE DATABASE gestion_contacts;
+
+USE gestion_contacts;
+
+CREATE TABLE IF NOT EXISTS users (
+ id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+ nom VARCHAR(100) NOT NULL,
+ email VARCHAR(50) NOT NULL,
+ mdp VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS clients (
+    id  INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    tel VARCHAR(20) NOT NULL,
+    email VARCHAR(50) NOT NULL,
+    adresse TEXT NOT NULL,
+    FOREIGN KEY(user_id) REFERENCES users(id)
+);
